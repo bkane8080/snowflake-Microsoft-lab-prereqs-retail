@@ -1,12 +1,14 @@
 # Prerequis Snowflake - Lab Retail Fabric x Snowflake
 
 Installe dans Snowflake les references, objectifs, historique (210 240 lignes),
-deux semantic views et l'agent Cortex `RETAIL_CORTEX_TEST` du lab.
+deux semantic views, l'agent Cortex `RETAIL_CORTEX_TEST`, le serveur MCP
+`RETAIL_CORTEX_MCP_TEST` (Foundry), le warehouse `RETAIL_LAB_WH` et le role
+de lecture `RETAIL_LAB_READER`.
 
 ## Installation avec Cortex Code
 
 ```bash
-git clone <URL_DE_CE_DEPOT>
+git clone https://github.com/bkane8080/snowflake-Microsoft-lab-prereqs-retail.git
 cd snowflake-Microsoft-lab-prereqs-retail
 ```
 
@@ -14,7 +16,7 @@ Ouvrir le dossier dans Cortex Code, puis demander :
 
 > Installe les prerequis Snowflake du lab en suivant AGENTS.md.
 
-Cortex Code confirme role/warehouse, puis execute les etapes 01 → 02 → 08 → 09 → 10
+Cortex Code confirme role/warehouse, puis execute les etapes 00 → 01 → 02 → 08 → 09 → 12 → 13 → 10
 et compare les comptages attendus.
 
 ## Contenu

@@ -45,12 +45,12 @@ tool_resources:
     semantic_view: RETAIL_CROSS_LAB_KIT_V2.KIT.RETAIL_TARGETS_NATIVE
     execution_environment:
       type: warehouse
-      warehouse: COMPUTE_WH
+      warehouse: RETAIL_LAB_WH
       query_timeout: 60
   retail_history_native:
     semantic_view: RETAIL_CROSS_LAB_KIT_V2.KIT.RETAIL_HISTORY_NATIVE
     execution_environment:
       type: warehouse
-      warehouse: COMPUTE_WH
+      warehouse: RETAIL_LAB_WH
       query_timeout: 60
 $$;

@@ -11,7 +11,7 @@
 
 USE DATABASE RETAIL_CROSS_LAB_KIT_V2;
 USE SCHEMA SCENARIO_TWO;
-USE WAREHOUSE COMPUTE_WH;
+USE WAREHOUSE RETAIL_LAB_WH;
 ALTER SESSION SET TIMEZONE = 'UTC';
 
 SELECT CURRENT_ACCOUNT(), CURRENT_ROLE(), CURRENT_WAREHOUSE();
@@ -171,7 +171,7 @@ tool_resources:
     semantic_view: RETAIL_CROSS_LAB_KIT_V2.SCENARIO_TWO.RETAIL_TICKETS_DETAIL
     execution_environment:
       type: warehouse
-      warehouse: COMPUTE_WH
+      warehouse: RETAIL_LAB_WH
       query_timeout: 60
 $$;
 
