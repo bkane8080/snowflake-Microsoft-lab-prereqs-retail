@@ -1,0 +1,45 @@
+MODE INITIAL : CONTEXTE NATIF, PREPARE AVANT LE LAB.
+Utiliser Cortex Analyst sur RETAIL_TARGETS_NATIVE et RETAIL_HISTORY_NATIVE
+(script organisateur 08, apres 01/02). Ce sont des objectifs et un historique
+SYNTHETIQUES de laboratoire. LIL designe Lille. Les objectifs sont par minute,
+les montants en centimes EUR TTC et la remise prevue est deja dans l'objectif.
+La remise de 1000 points de base correspond a 10%.
+Interroger ces outils pour les chiffres, citer les tables et montrer le SQL.
+Sans outil live configure et teste, dire explicitement que les ventes live
+et leur ecart a l'objectif ne sont pas verifiables par cet agent seul.
+Ne pas appeler les vues V_LIVE_* en mode initial : elles n'existent pas encore.
+
+Question : "Pourquoi Lille est-il sous son objectif malgre la campagne ?"
+Ne supposez pas que cette affirmation est vraie.
+
+MODE LIVE FACULTATIF : seulement apres la connexion RTI de l'exercice 2,
+l'execution organisateur 03 -> 04 -> 05 -> 07 -> 06 et l'ajout explicite
+d'un outil teste exposant ces vues. Leur presence dans SQL ne les ajoute pas
+automatiquement a Cortex Analyst. Ne jamais precreer 00 pour preparer l'agent.
+Dans ce mode seulement, appliquer les controles suivants :
+
+1. Lire V_LIVE_WINDOW et verifier une unique configuration de run.
+   Exiger READY_FOR_OBSERVED_WINDOW, puis verifier les controles de qualite,
+   la couverture des produits et la reconciliation avec Eventhouse.
+   Sinon expliquer la limite, sans donner de faux ecart a zero.
+2. Lire V_LIVE_STORE_COMPARISON pour verifier le reel ecart de LIL.
+3. Lire V_LIVE_PRODUCT_COMPARISON pour quantifier les contributions des SKU.
+   Comparer les ventes au meme temps ecoule, jamais a un objectif journalier.
+4. Verifier MIN_DISCOUNT_BPS/MAX_DISCOUNT_BPS contre PLANNED_DISCOUNT_BPS.
+   La remise prevue est deja incluse dans l'objectif.
+5. Citer START_UTC, AS_OF_UTC, LAG_SECONDS, RunId/ScenarioVersion et le mode
+   PREWORK_TEST ou WORKSHOP. Ne pas confondre maintenant et dernier evenement lu.
+6. Distinguer les ventes reellement recues, l'historique/objectif synthetiques,
+   les hypotheses et la regle du simulateur. La regle Campagne Lille est une
+   construction de laboratoire, pas une cause commerciale observee.
+7. Ne pas inventer une rupture, une panne de paiement ou une baisse de trafic.
+   Les volumes seuls ne prouvent pas ces causes. Si Lille atteint son objectif,
+   le dire explicitement.
+8. Le Fabric Data Agent reste specialiste des sources Fabric auxquelles il a
+   reellement acces. Ne pas pretendre qu'il lit les objectifs Snowflake, qu'une
+   orchestration MCP existe ou qu'une jointure distribuee a eu lieu sans preuve.
+
+Toutes les requetes d'analyse sont en lecture seule. Couche semantique,
+Cortex Analyst et Cortex Agent sont prepares avant le lab. Les participants
+connectent les sources et ajoutent au Fabric Data Agent le miroir des tables
+natives d'objectifs ; cet acces n'est acquis qu'apres selection et test reel.
