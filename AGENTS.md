@@ -8,7 +8,7 @@ Source : https://github.com/marc-hadjeje/lab-snowflake
 
 | Parametre | Defaut |
 |---|---|
-| Role de preparation | `SYSADMIN` (objets) + `SECURITYADMIN` (role et grants, script 13) |
+| Role d'installation | `ACCOUNTADMIN` pour toutes les etapes (proprietaire de tous les objets) |
 | Warehouse dedie | `RETAIL_LAB_WH` (XSMALL, auto-suspend 60 s, cree par 00) |
 | Base / schema | `RETAIL_CROSS_LAB_KIT_V2` / `KIT` |
 | Role de lecture du lab | `RETAIL_LAB_READER` (cree par 13) |
@@ -24,7 +24,7 @@ Si la base differe, remplacer `RETAIL_CROSS_LAB_KIT_V2` dans tous les fichiers `
 1. Verifier le contexte : `SELECT CURRENT_ACCOUNT(), CURRENT_ROLE(), CURRENT_WAREHOUSE();`
    et que la base `RETAIL_CROSS_LAB_KIT_V2` n'existe pas deja
    (`SHOW DATABASES LIKE 'RETAIL_CROSS_LAB_KIT_V2';`). Si elle existe : STOP, demander.
-2. Executer `sql/00_create_warehouse.sql` (role SYSADMIN), puis rester en SYSADMIN
+2. Executer `sql/00_create_warehouse.sql` (role ACCOUNTADMIN), puis rester en ACCOUNTADMIN
    avec `USE WAREHOUSE RETAIL_LAB_WH;` pour les etapes 3 a 8.
 3. Executer `sql/01_setup.sql` (base, schema, tables, format, stage `KIT_FILES`).
 4. Televerser les 5 CSV de `data/` a la racine du stage, sans compression :
@@ -34,7 +34,7 @@ Si la base differe, remplacer `RETAIL_CROSS_LAB_KIT_V2` dans tous les fichiers `
 6. Executer `sql/08_prepare_cortex_native.sql` (deux semantic views).
 7. Executer `sql/09_create_cortex_agent.sql` (agent `RETAIL_CORTEX_TEST`).
 8. Executer `sql/12_create_mcp_server.sql` (serveur MCP `RETAIL_CORTEX_MCP_TEST`).
-9. Executer `sql/13_create_lab_role.sql` (role SECURITYADMIN) : role `RETAIL_LAB_READER`
+9. Executer `sql/13_create_lab_role.sql` (role ACCOUNTADMIN) : role `RETAIL_LAB_READER`
    et ses 14 grants ; puis `GRANT ROLE RETAIL_LAB_READER TO USER <user>` pour chaque
    utilisateur indique par l'utilisateur.
 10. Executer `sql/10_validate_cortex_preparation.sql` et comparer aux resultats attendus.
@@ -53,6 +53,10 @@ Si la base differe, remplacer `RETAIL_CROSS_LAB_KIT_V2` dans tous les fichiers `
 LIL / CAMP_LILLE_20261215 : 6 SKU, remise 1 000 BPS (10 %).
 
 ## Regles
+
+- Installation en `ACCOUNTADMIN` uniquement. Les connexions du lab (Foundry/OAuth,
+  participants, tests de l'agent) utilisent `RETAIL_LAB_READER`, jamais `ACCOUNTADMIN`
+  (bloque par defaut par Snowflake OAuth).
 
 - Aucun `CREATE OR REPLACE`, `DROP`, `GRANT` hors script 13 ni changement de parametre de compte
   (notamment `CORTEX_ENABLED_CROSS_REGION`) sans accord explicite.

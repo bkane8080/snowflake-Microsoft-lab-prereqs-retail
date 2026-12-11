@@ -1,7 +1,7 @@
 -- Dedicated read-only role for lab users and the Foundry OAuth connection.
--- Run after 12 with SECURITYADMIN (MANAGE GRANTS). Exactly 14 grants:
+-- Run after 12 with ACCOUNTADMIN (owner of all kit objects). Exactly 14 grants:
 -- 5 USAGE + 7 SELECT + 2 Cortex database roles. No write, no ALL/FUTURE grants.
-USE ROLE SECURITYADMIN;
+USE ROLE ACCOUNTADMIN;
 CREATE ROLE IF NOT EXISTS RETAIL_LAB_READER
   COMMENT = 'Read-only role for the Retail Fabric x Snowflake lab (agent + MCP)';
 GRANT ROLE RETAIL_LAB_READER TO ROLE SYSADMIN;

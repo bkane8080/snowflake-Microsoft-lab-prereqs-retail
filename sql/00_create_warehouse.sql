@@ -1,6 +1,6 @@
--- Dedicated warehouse for the lab. Run with SYSADMIN (or a role with CREATE WAREHOUSE).
+-- Dedicated warehouse for the lab. Run with ACCOUNTADMIN (installation role for the whole kit).
 -- IF NOT EXISTS: never replaces an existing warehouse.
-USE ROLE SYSADMIN;
+USE ROLE ACCOUNTADMIN;
 CREATE WAREHOUSE IF NOT EXISTS RETAIL_LAB_WH
   WAREHOUSE_SIZE = 'XSMALL'
   AUTO_SUSPEND = 60
