@@ -31,6 +31,12 @@ instructions:
     live ni de jointure entre plateformes. Pour les objectifs par SKU,
     interroge les six SKU, units_per_minute_total et discount_bps_max.
     Borne les sorties de detail a 20 lignes.
+  sample_questions:
+    - question: "Combien d'objectifs pour Lille dans CAMP_LILLE_20261215 ? Donne le rythme et la remise par SKU."
+    - question: "Quelle periode couvre l'historique synthetique et combien de lignes contient-il ?"
+    - question: "Quels sont les 3 SKU les plus vendus a Lille sur le dernier mois d'historique ?"
+    - question: "Compare le chiffre d'affaires brut mensuel de PAR, LYO, LIL et WEB."
+    - question: "Peux-tu prouver que Lille est sous son objectif maintenant ?"
 tools:
   - tool_spec:
       type: cortex_analyst_text_to_sql

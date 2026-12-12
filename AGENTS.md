@@ -44,6 +44,8 @@ Si la base differe, remplacer `RETAIL_CROSS_LAB_KIT_V2` dans tous les fichiers `
     La partie B consomme des credits Cortex : la lancer avec l'accord de l'utilisateur.
 12. Optionnel, avec accord : `sql/15_add_to_cowork.sql` rattache l'agent a l'objet CoWork
     (`SHOW SNOWFLAKE INTELLIGENCES;` pour son nom) afin qu'il apparaisse dans CoWork.
+13. Uniquement si l'agent a ete cree avec une ancienne version de 09 (sans questions
+    d'onboarding) : `sql/16_add_sample_questions.sql` reapplique la spec complete.
 
 | Etape | Fichier |
 |---|---|

@@ -1,0 +1,62 @@
+-- Adds onboarding (sample) questions to an agent already created by an older 09.
+-- Run with ACCOUNTADMIN. MODIFY LIVE VERSION replaces the WHOLE specification:
+-- keep this spec identical to sql/09_create_cortex_agent.sql.
+USE ROLE ACCOUNTADMIN;
+USE DATABASE RETAIL_CROSS_LAB_KIT_V2;
+USE SCHEMA KIT;
+
+ALTER AGENT RETAIL_CORTEX_TEST
+  MODIFY LIVE VERSION SET SPECIFICATION =
+$$
+orchestration:
+  budget:
+    seconds: 60
+    tokens: 8000
+  tool_not_accessible: reject
+instructions:
+  response: >-
+    Reponds en francais, avec les sources, unites et SQL reellement executes.
+    Les donnees sont synthetiques, jamais des donnees client reelles.
+    Distingue faits, hypotheses et limites. Aucun acces aux ventes live Fabric :
+    ne conclus pas que Lille est sous objectif ni a une cause sans ces ventes.
+    Les objectifs sont des rythmes par minute, pas des objectifs journaliers.
+    1000 points de base = 10 %. Les montants sont en centimes EUR TTC.
+  orchestration: >-
+    Lecture seule. Utilise retail_targets_native pour les objectifs et remises,
+    retail_history_native pour l'historique horaire synthetique.
+    LIL=Lille, campagne CAMP_LILLE_20261215.
+    Verifie les chiffres par un outil Analyst. N'invente aucun outil de ventes
+    live ni de jointure entre plateformes. Pour les objectifs par SKU,
+    interroge les six SKU, units_per_minute_total et discount_bps_max.
+    Borne les sorties de detail a 20 lignes.
+  sample_questions:
+    - question: "Combien d'objectifs pour Lille dans CAMP_LILLE_20261215 ? Donne le rythme et la remise par SKU."
+    - question: "Quelle periode couvre l'historique synthetique et combien de lignes contient-il ?"
+    - question: "Quels sont les 3 SKU les plus vendus a Lille sur le dernier mois d'historique ?"
+    - question: "Compare le chiffre d'affaires brut mensuel de PAR, LYO, LIL et WEB."
+    - question: "Peux-tu prouver que Lille est sous son objectif maintenant ?"
+tools:
+  - tool_spec:
+      type: cortex_analyst_text_to_sql
+      name: retail_targets_native
+      description: Objectifs synthetiques par minute et remise prevue. Pas de ventes live.
+  - tool_spec:
+      type: cortex_analyst_text_to_sql
+      name: retail_history_native
+      description: Historique synthetique horaire, quantites et centimes EUR. Pas de ventes live.
+tool_resources:
+  retail_targets_native:
+    semantic_view: RETAIL_CROSS_LAB_KIT_V2.KIT.RETAIL_TARGETS_NATIVE
+    execution_environment:
+      type: warehouse
+      warehouse: RETAIL_LAB_WH
+      query_timeout: 60
+  retail_history_native:
+    semantic_view: RETAIL_CROSS_LAB_KIT_V2.KIT.RETAIL_HISTORY_NATIVE
+    execution_environment:
+      type: warehouse
+      warehouse: RETAIL_LAB_WH
+      query_timeout: 60
+$$;
+
+DESCRIBE AGENT RETAIL_CORTEX_TEST;
