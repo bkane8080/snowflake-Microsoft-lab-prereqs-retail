@@ -16,7 +16,7 @@ Ouvrir le dossier dans Cortex Code, puis demander :
 
 > Installe les prerequis Snowflake du lab en suivant AGENTS.md.
 
-Cortex Code confirme role/warehouse, puis execute les etapes 00 → 01 → 02 → 08 → 09 → 12 → 13 → 10
+Cortex Code confirme role/warehouse, puis execute les etapes 00 → 01 → 02 → 08 → 09 → 12 → 13 → 10 → 14
 et compare les comptages attendus.
 
 ## Contenu

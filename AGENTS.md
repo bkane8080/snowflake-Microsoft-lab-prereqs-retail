@@ -38,7 +38,25 @@ Si la base differe, remplacer `RETAIL_CROSS_LAB_KIT_V2` dans tous les fichiers `
    et ses 14 grants ; puis `GRANT ROLE RETAIL_LAB_READER TO USER <user>` pour chaque
    utilisateur indique par l'utilisateur.
 10. Executer `sql/10_validate_cortex_preparation.sql` et comparer aux resultats attendus.
-    Optionnel : refaire les SELECT de comptage avec `USE ROLE RETAIL_LAB_READER;`.
+11. Recette avec le role du lab (apres `GRANT ROLE RETAIL_LAB_READER TO USER <user>`) :
+    `snow sql --role RETAIL_LAB_READER --warehouse RETAIL_LAB_WH -f sql/14_test_installation.sql`
+    Attendu : 8 lignes `STATUS = PASS` (A1-A5 SQL, B1-B3 appels reels a l'agent).
+    La partie B consomme des credits Cortex : la lancer avec l'accord de l'utilisateur.
+
+| Etape | Fichier |
+|---|---|
+| Upload CSV | `snow stage copy data/ @RETAIL_CROSS_LAB_KIT_V2.KIT.KIT_FILES --no-auto-compress` |
+
+## Tests de recette (`sql/14_test_installation.sql`)
+
+| Test | Verifie |
+|---|---|
+| A1 | Comptages des 5 tables lus par `RETAIL_LAB_READER` |
+| A2 / A3 | Semantic views : 6 objectifs LIL, 1 000 BPS, somme 157,3667 u/min ; 210 240 lignes |
+| A4 / A5 | Agent et serveur MCP visibles par le role du lab |
+| B1 | Agent : outil `retail_targets_native`, 6 objectifs, 10 % |
+| B2 | Agent : outil `retail_history_native`, 210 240 lignes |
+| B3 | Agent : refuse de conclure sur Lille sans ventes live |
 
 ## Resultats attendus
 
