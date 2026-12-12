@@ -33,12 +33,9 @@ SELECT 'A3_history_view' AS CHECK_NAME,
        IFF(HISTORY_ROWS=210240,'PASS','FAIL') AS STATUS, 'rows='||HISTORY_ROWS AS DETAIL
 FROM SEMANTIC_VIEW(RETAIL_HISTORY_NATIVE METRICS h.history_rows);
 
--- A4. Agent and MCP server visible to the lab role
+-- A4. Agent visible to the lab role (the MCP server is created in the hands-on notebook)
 SHOW AGENTS LIKE 'RETAIL_CORTEX_TEST' IN SCHEMA RETAIL_CROSS_LAB_KIT_V2.KIT;
 SELECT 'A4_agent_visible' AS CHECK_NAME, IFF(COUNT(*)=1,'PASS','FAIL') AS STATUS,
-       '' AS DETAIL FROM TABLE(RESULT_SCAN(LAST_QUERY_ID()));
-SHOW MCP SERVERS LIKE 'RETAIL_CORTEX_MCP_TEST' IN SCHEMA RETAIL_CROSS_LAB_KIT_V2.KIT;
-SELECT 'A5_mcp_visible' AS CHECK_NAME, IFF(COUNT(*)=1,'PASS','FAIL') AS STATUS,
        '' AS DETAIL FROM TABLE(RESULT_SCAN(LAST_QUERY_ID()));
 
 -- ===== Part B - agent behaviour (Cortex inference) =====

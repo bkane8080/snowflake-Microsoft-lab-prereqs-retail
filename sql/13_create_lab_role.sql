@@ -1,17 +1,18 @@
 -- Dedicated read-only role for lab users and the Foundry OAuth connection.
--- Run after 12 with ACCOUNTADMIN (owner of all kit objects). Exactly 14 grants:
--- 5 USAGE + 7 SELECT + 2 Cortex database roles. No write, no ALL/FUTURE grants.
+-- Run after 09 with ACCOUNTADMIN (owner of all kit objects). 13 grants here:
+-- 4 USAGE + 7 SELECT + 2 Cortex database roles. No write, no ALL/FUTURE grants.
+-- The 14th grant (USAGE on the MCP server) is done during the hands-on, in the
+-- notebook (notebook/RETAIL_LAB_HANDS_ON.ipynb, step 4.3).
 USE ROLE ACCOUNTADMIN;
 CREATE ROLE IF NOT EXISTS RETAIL_LAB_READER
-  COMMENT = 'Read-only role for the Retail Fabric x Snowflake lab (agent + MCP)';
+  COMMENT = 'Read-only role for the Retail Fabric x Snowflake lab (agent; MCP added in the hands-on notebook)';
 GRANT ROLE RETAIL_LAB_READER TO ROLE SYSADMIN;
 
--- USAGE (5)
+-- USAGE (4)
 GRANT USAGE ON WAREHOUSE RETAIL_LAB_WH TO ROLE RETAIL_LAB_READER;
 GRANT USAGE ON DATABASE RETAIL_CROSS_LAB_KIT_V2 TO ROLE RETAIL_LAB_READER;
 GRANT USAGE ON SCHEMA RETAIL_CROSS_LAB_KIT_V2.KIT TO ROLE RETAIL_LAB_READER;
 GRANT USAGE ON AGENT RETAIL_CROSS_LAB_KIT_V2.KIT.RETAIL_CORTEX_TEST TO ROLE RETAIL_LAB_READER;
-GRANT USAGE ON MCP SERVER RETAIL_CROSS_LAB_KIT_V2.KIT.RETAIL_CORTEX_MCP_TEST TO ROLE RETAIL_LAB_READER;
 
 -- SELECT (7): both semantic views AND their source tables (Analyst SQL reads the tables)
 GRANT SELECT ON SEMANTIC VIEW RETAIL_CROSS_LAB_KIT_V2.KIT.RETAIL_TARGETS_NATIVE TO ROLE RETAIL_LAB_READER;

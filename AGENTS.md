@@ -20,27 +20,26 @@ Si la base differe, remplacer `RETAIL_CROSS_LAB_KIT_V2` dans tous les fichiers `
 
 ## Etapes - executer dans l'ordre, s'arreter a la premiere erreur
 
-0. Controle local : `python3 validate_data.py` (aucune connexion).
-1. Verifier le contexte : `SELECT CURRENT_ACCOUNT(), CURRENT_ROLE(), CURRENT_WAREHOUSE();`
+1. Controle local : `python3 validate_data.py` (aucune connexion).
+2. Verifier le contexte : `SELECT CURRENT_ACCOUNT(), CURRENT_ROLE(), CURRENT_WAREHOUSE();`
    et que la base `RETAIL_CROSS_LAB_KIT_V2` n'existe pas deja
    (`SHOW DATABASES LIKE 'RETAIL_CROSS_LAB_KIT_V2';`). Si elle existe : STOP, demander.
-2. Executer `sql/00_create_warehouse.sql` (role ACCOUNTADMIN), puis rester en ACCOUNTADMIN
+3. Executer `sql/00_create_warehouse.sql` (role ACCOUNTADMIN), puis rester en ACCOUNTADMIN
    avec `USE WAREHOUSE RETAIL_LAB_WH;` pour les etapes 3 a 8.
-3. Executer `sql/01_setup.sql` (base, schema, tables, format, stage `KIT_FILES`).
-4. Televerser les 5 CSV de `data/` a la racine du stage, sans compression :
+4. Executer `sql/01_setup.sql` (base, schema, tables, format, stage `KIT_FILES`).
+5. Televerser les 5 CSV de `data/` a la racine du stage, sans compression :
    `PUT file://<chemin_absolu>/data/*.csv @RETAIL_CROSS_LAB_KIT_V2.KIT.KIT_FILES AUTO_COMPRESS=FALSE OVERWRITE=FALSE;`
    (via `snow sql -q "..."` si le PUT local n'est pas supporte par l'outil SQL).
-5. Executer `sql/02_load_reference_history.sql` (COPY INTO, jamais `FORCE=TRUE`).
-6. Executer `sql/08_prepare_cortex_native.sql` (deux semantic views).
-7. Executer `sql/09_create_cortex_agent.sql` (agent `RETAIL_CORTEX_TEST`).
-8. Executer `sql/12_create_mcp_server.sql` (serveur MCP `RETAIL_CORTEX_MCP_TEST`).
+6. Executer `sql/02_load_reference_history.sql` (COPY INTO, jamais `FORCE=TRUE`).
+7. Executer `sql/08_prepare_cortex_native.sql` (deux semantic views).
+8. Executer `sql/09_create_cortex_agent.sql` (agent `RETAIL_CORTEX_TEST`).
 9. Executer `sql/13_create_lab_role.sql` (role ACCOUNTADMIN) : role `RETAIL_LAB_READER`
-   et ses 14 grants ; puis `GRANT ROLE RETAIL_LAB_READER TO USER <user>` pour chaque
+   et ses 13 grants (le 14e, USAGE sur le serveur MCP, est pose dans le notebook) ; puis `GRANT ROLE RETAIL_LAB_READER TO USER <user>` pour chaque
    utilisateur indique par l'utilisateur.
 10. Executer `sql/10_validate_cortex_preparation.sql` et comparer aux resultats attendus.
 11. Recette avec le role du lab (apres `GRANT ROLE RETAIL_LAB_READER TO USER <user>`) :
     `snow sql --role RETAIL_LAB_READER --warehouse RETAIL_LAB_WH -f sql/14_test_installation.sql`
-    Attendu : 8 lignes `STATUS = PASS` (A1-A5 SQL, B1-B3 appels reels a l'agent).
+    Attendu : 7 lignes `STATUS = PASS` (A1-A4 SQL, B1-B3 appels reels a l'agent).
     La partie B consomme des credits Cortex : la lancer avec l'accord de l'utilisateur.
 12. Optionnel, avec accord : `sql/15_add_to_cowork.sql` rattache l'agent a l'objet CoWork
     (`SHOW SNOWFLAKE INTELLIGENCES;` pour son nom) afin qu'il apparaisse dans CoWork.
@@ -57,7 +56,7 @@ Si la base differe, remplacer `RETAIL_CROSS_LAB_KIT_V2` dans tous les fichiers `
 |---|---|
 | A1 | Comptages des 5 tables lus par `RETAIL_LAB_READER` |
 | A2 / A3 | Semantic views : 6 objectifs LIL, 1 000 BPS, somme 157,3667 u/min ; 210 240 lignes |
-| A4 / A5 | Agent et serveur MCP visibles par le role du lab |
+| A4 | Agent visible par le role du lab |
 | B1 | Agent : outil `retail_targets_native`, 6 objectifs, 10 % |
 | B2 | Agent : outil `retail_history_native`, 210 240 lignes |
 | B3 | Agent : refuse de conclure sur Lille sans ventes live |
@@ -73,6 +72,12 @@ Si la base differe, remplacer `RETAIL_CROSS_LAB_KIT_V2` dans tous les fichiers `
 | SALES_HISTORY_HOURLY | 210 240 |
 
 LIL / CAMP_LILLE_20261215 : 6 SKU, remise 1 000 BPS (10 %).
+
+## Fin du setup
+
+Le setup des prerequis s'arrete ici. **Ne pas executer** `notebook/RETAIL_LAB_HANDS_ON.ipynb`
+pendant le setup : il se deroule pas a pas pendant le hands-on avec les equipes Microsoft
+(mirroring, lecture OneLake, analyse Lille, serveur MCP + OAuth Foundry, bonus).
 
 ## Regles
 
