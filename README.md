@@ -31,4 +31,6 @@ et compare les comptages attendus.
 - `AGENTS.md` : procedure detaillee suivie par Cortex Code.
 - `notebook/RETAIL_LAB_HANDS_ON.ipynb` : hands-on guide, etapes numerotees 0.1 a 5.4
   (a importer dans un Workspace Snowflake le jour du lab).
+- `notebook/RETAIL_LAB_HANDS_ON_EN.ipynb` : meme hands-on en anglais (SQL identique)
+  pour les collegues anglophones.
 - `validate_data.py`, `data_manifest.json`, `data_contract.json` : controles et contrat.
